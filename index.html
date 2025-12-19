@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5); /* Lavender & Pink */
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; color: #4a4a4a;
+        }
+
+        /* Initial Button Screen */
+        #overlay {
+            position: fixed; inset: 0; background: white;
+            display: flex; justify-content: center; align-items: center; z-index: 100;
+        }
+
+        #startBtn {
+            background: #967BB6; color: white; border: none;
+            padding: 15px 40px; border-radius: 50px; font-size: 1.2rem;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Lyrics Styling */
+        #lyric-container {
+            text-align: center; width: 80%; z-index: 10;
+        }
+
+        .lyric-text {
+            font-size: 2rem; font-family: 'Dancing Script', cursive;
+            color: #7b2cbf; opacity: 0; transition: opacity 1.5s;
+            position: absolute; width: 100%; left: 0; top: 40%;
+        }
+
+        /* Letter Styling */
+        #letter {
+            display: none; background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px); padding: 40px;
+            border-radius: 20px; text-align: center; max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid white;
+        }
+
+        h2 { color: #7b2cbf; font-family: 'Dancing Script', cursive; font-size: 2.5rem; }
+        .mistake { font-weight: 500; font-size: 1.2rem; color: #d81b60; margin: 20px 0; }
+        .visible { opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button id="startBtn">Click to Begin</button>
+    </div>
+
+    <div id="lyric-container">
+        <div class="lyric-text" id="l1">Tu baat kare ya na mujhse</div>
+        <div class="lyric-text" id="l2">Chahe aankhon ka pegaam na le</div>
+        <div class="lyric-text" id="l3">Par ye mat kehna are o pagle</div>
+        <div class="lyric-text" id="l4">Mujhe dekh na tu, mera naam na le</div>
+        <div class="lyric-text" id="l5">Tujhse mera deen dharam hai,<br>Mujhse teri khudai</div>
+        <div class="lyric-text" id="l6">Tu bole toh ban jaaun<br>Main Bulleh Shah saudai</div>
+        <div class="lyric-text" id="l7">Main bhi naachun manau sohne yaar ko</div>
+        <div class="lyric-text" id="l8">Chalun main teri raah bulleya</div>
+        <div class="lyric-text" id="l9">Karun na parwah Bulleya</div>
+    </div>
+
+    <div id="letter">
+        <h2>My Dearest,</h2>
+        <p>I am deeply sorry for everything. I never meant to hurt you or cause this distance.</p>
+        <p class="mistake">What was my mistake, my love? What went wrong?</p>
+        <p>I am just waiting to have "us" back. Please talk to me.</p>
+        <p style="font-family: 'Dancing Script'; font-size: 2rem;">Always yours.</p>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const lyrics = document.querySelectorAll('.lyric-text');
+        const startBtn = document.getElementById('startBtn');
+        const music = document.getElementById('music');
+        const letter = document.getElementById('letter');
+
+        startBtn.addEventListener('click', () => {
+            document.getElementById('overlay').style.display = 'none';
+            music.play();
+            showLyrics(0);
+        });
+
+        function showLyrics(index) {
+            if (index < lyrics.length) {
+                lyrics[index].classList.add('visible');
+                setTimeout(() => {
+                    lyrics[index].classList.remove('visible');
+                    setTimeout(() => showLyrics(index + 1), 500);
+                }, 3500); // How long each line stays
+            } else {
+                // Show the letter at the end
+                document.getElementById('lyric-container').style.display = 'none';
+                letter.style.display = 'block';
+                setTimeout(() => letter.style.opacity = '1', 100);
+            }
+        }
+    </script>
+</body>
+</html>
